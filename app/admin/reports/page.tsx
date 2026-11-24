@@ -68111,7 +68111,7 @@ const trueMargin = totalRevenue > 0 ? Math.round((trueProfit / totalRevenue) * 1
 
 
 
-            const selOrders = filteredOrders.filter(o => o.master_id === sel.id)
+            const selOrders = filteredOrders.filter(o => o.master_id === sel.id).filter((o, i, arr) => arr.findIndex(x => x.id === o.id) === i)
 
 
 
@@ -68199,7 +68199,7 @@ const trueMargin = totalRevenue > 0 ? Math.round((trueProfit / totalRevenue) * 1
 
 
 
-                          <div className="text-sm font-medium">{order.client_name || (order.client_id ? 'Заявка #' + order.client_id : 'Без клиента')}</div>
+                          <div className="text-sm font-medium">{order.client_name || (order.client_id ? 'Заявка #' + order.id : 'Без клиента')}</div>
 
 
 
