@@ -54931,11 +54931,11 @@ const trueMargin = totalRevenue > 0 ? Math.round((trueProfit / totalRevenue) * 1
 
                   filteredOrders.forEach(o => {
 
-                    const cid = o.client_id
+                    const cid = o.client_id || o.organization_name || 'unknown'
 
                     if (!clientMap.has(cid)) {
 
-                      clientMap.set(cid, { id: cid, name: clientsList.find(cl => cl.id === cid)?.name || ('Client #' + cid), orders: [], revenue: 0 })
+                      clientMap.set(cid, { id: cid, name: clientsList.find(cl => cl.id === cid)?.name || o.organization_name || 'Без клиента', orders: [], revenue: 0 })
 
                     }
 
@@ -54957,7 +54957,7 @@ const trueMargin = totalRevenue > 0 ? Math.round((trueProfit / totalRevenue) * 1
 
                         <td className="px-4 py-3">
 
-                          <div className="font-medium text-blue-600">{expandedClientId === c.id ? '?' : '?'} {c.name}</div>
+                          <div className="font-medium text-blue-600">{expandedClientId === c.id ? '\u25BC' : '\u25B6'} {c.name}</div>
 
                         </td>
 
@@ -68199,7 +68199,7 @@ const trueMargin = totalRevenue > 0 ? Math.round((trueProfit / totalRevenue) * 1
 
 
 
-                          <div className="text-sm font-medium">{order.client_name || ('Client #' + order.client_id)}</div>
+                          <div className="text-sm font-medium">{order.client_name || (order.client_id ? 'Client #' + order.client_id : 'Без клиента')}</div>
 
 
 
