@@ -68135,7 +68135,7 @@ const trueMargin = totalRevenue > 0 ? Math.round((trueProfit / totalRevenue) * 1
 
 
 
-                <div className="text-sm font-semibold text-blue-600 mb-3">Orders: {sel.name}</div>
+                <div className="text-sm font-semibold text-blue-600 mb-3">Заявки: {sel.name}</div>
 
 
 
