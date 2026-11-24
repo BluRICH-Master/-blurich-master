@@ -54901,7 +54901,7 @@ const trueMargin = totalRevenue > 0 ? Math.round((trueProfit / totalRevenue) * 1
 
         <div className="bg-white rounded-xl shadow-sm border p-6 mb-6">
 
-          <h2 className="text-lg font-bold mb-4">Clients Report</h2>
+          <h2 className="text-lg font-bold mb-4">Отчёт по клиентам</h2>
 
           <div className="overflow-x-auto">
 
@@ -54911,13 +54911,13 @@ const trueMargin = totalRevenue > 0 ? Math.round((trueProfit / totalRevenue) * 1
 
                 <tr className="border-b">
 
-                  <th className="px-4 py-3 text-left">Client</th>
+                  <th className="px-4 py-3 text-left">Клиент</th>
 
-                  <th className="px-4 py-3 text-right">Orders</th>
+                  <th className="px-4 py-3 text-right">Заявок</th>
 
-                  <th className="px-4 py-3 text-right">Revenue</th>
+                  <th className="px-4 py-3 text-right">Выручка</th>
 
-                  <th className="px-4 py-3 text-right">Avg Check</th>
+                  <th className="px-4 py-3 text-right">Средний чек</th>
 
                 </tr>
 
