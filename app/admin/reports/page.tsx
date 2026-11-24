@@ -54963,9 +54963,9 @@ const trueMargin = totalRevenue > 0 ? Math.round((trueProfit / totalRevenue) * 1
 
                         <td className="px-4 py-3 text-right">{c.orders.length}</td>
 
-                        <td className="px-4 py-3 text-right font-medium text-purple-600">{c.revenue.toLocaleString('ru-RU')} rub</td>
+                        <td className="px-4 py-3 text-right font-medium text-purple-600">{c.revenue.toLocaleString('ru-RU')} руб</td>
 
-                        <td className="px-4 py-3 text-right">{c.orders.length > 0 ? Math.round(c.revenue / c.orders.length).toLocaleString('ru-RU') : 0} rub</td>
+                        <td className="px-4 py-3 text-right">{c.orders.length > 0 ? Math.round(c.revenue / c.orders.length).toLocaleString('ru-RU') : 0} руб</td>
 
                       </tr>
 
@@ -54983,17 +54983,17 @@ const trueMargin = totalRevenue > 0 ? Math.round((trueProfit / totalRevenue) * 1
 
                                   <div>
 
-                                    <div className="text-sm font-medium">Order #{order.id}</div>
+                                    <div className="text-sm font-medium">Заявка #{order.id}</div>
 
-                                    <div className="text-xs text-gray-500">{new Date(order.created_at).toLocaleDateString('ru-RU')} ? {order.status}</div>
+                                    <div className="text-xs text-gray-500">{new Date(order.created_at).toLocaleDateString('ru-RU')} ? {order.status === 'completed' ? 'выполнена' : order.status}</div>
 
                                   </div>
 
                                   <div className="text-right">
 
-                                    <div className="text-sm font-medium text-purple-600">{(order.total_amount || 0).toLocaleString('ru-RU')} rub</div>
+                                    <div className="text-sm font-medium text-purple-600">{(order.total_amount || 0).toLocaleString('ru-RU')} руб</div>
 
-                                    <div className="text-xs text-gray-500">Pay: {(order.master_earnings || 0).toLocaleString('ru-RU')} rub</div>
+                                    <div className="text-xs text-gray-500">Мастеру: {(order.master_earnings || 0).toLocaleString('ru-RU')} руб</div>
 
                                   </div>
 
@@ -68199,7 +68199,7 @@ const trueMargin = totalRevenue > 0 ? Math.round((trueProfit / totalRevenue) * 1
 
 
 
-                          <div className="text-sm font-medium">{order.client_name || (order.client_id ? 'Client #' + order.client_id : 'Без клиента')}</div>
+                          <div className="text-sm font-medium">{order.client_name || (order.client_id ? 'Заявка #' + order.client_id : 'Без клиента')}</div>
 
 
 
@@ -68207,7 +68207,7 @@ const trueMargin = totalRevenue > 0 ? Math.round((trueProfit / totalRevenue) * 1
 
 
 
-                          <div className="text-xs text-gray-500">{new Date(order.created_at).toLocaleDateString('ru-RU')} ? {order.status}</div>
+                          <div className="text-xs text-gray-500">{new Date(order.created_at).toLocaleDateString('ru-RU')} ? {order.status === 'completed' ? 'выполнена' : order.status}</div>
 
 
 
