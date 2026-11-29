@@ -44,7 +44,7 @@ export default function LoginPage() {
           return
         }
         
-        const fakeEmail = `master_${login.replace(/\D/g, '')}@blurich.ru`
+        const fakeEmail = `master_${login.replace(/\D/g, '')}@MasterBase.ru`
         
         const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
           email: fakeEmail,
@@ -170,7 +170,7 @@ export default function LoginPage() {
         <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8">
           <div className="text-center mb-8">
             <h1 className="text-3xl font-bold text-gray-800">
-              BluRICH<span className="text-blue-600">-Master</span>
+              MasterBase<span className="text-blue-600">-Master</span>
             </h1>
             <p className="text-gray-500 mt-2">Восстановление пароля</p>
           </div>
@@ -226,7 +226,7 @@ export default function LoginPage() {
         <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8">
           <div className="text-center mb-8">
             <h1 className="text-3xl font-bold text-gray-800">
-              BluRICH<span className="text-blue-600">-Master</span>
+              MasterBase<span className="text-blue-600">-Master</span>
             </h1>
             <p className="text-gray-500 mt-2">Придумайте новый пароль</p>
           </div>
@@ -268,7 +268,7 @@ export default function LoginPage() {
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8">
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold text-gray-800">
-            BluRICH<span className="text-blue-600">-Master</span>
+            MasterBase<span className="text-blue-600">-Master</span>
           </h1>
           <p className="text-gray-500 mt-2">Вход в систему</p>
         </div>
@@ -346,7 +346,7 @@ export default function LoginPage() {
             Нет аккаунта?{' '}
             <a href="/register" className="text-blue-600 hover:underline font-medium">Зарегистрировать компанию</a>
           </div>
-          <p>BluRICH-Master © 2026</p>
+          <p>MasterBase © 2026</p>
         </div>
       </div>
     </div>

@@ -9,7 +9,7 @@ export default function WelcomePage() {
       {/* Шапка */}
       <div className="bg-gradient-to-r from-blue-700 to-indigo-800 text-white py-16 px-4 text-center">
         <h1 className="text-4xl md:text-5xl font-bold mb-4">
-          BluRICH <span className="text-yellow-400">Master</span>
+          <div className="flex items-center justify-center gap-4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" className="w-24 h-24"><polygon points="70,15 117.6,42.5 117.6,97.5 70,125 22.4,97.5 22.4,42.5" fill="none" stroke="#F97316" stroke-width="12" stroke-linejoin="round"/><path d="M47 72 L64 89 L95 50" fill="none" stroke="#16A34A" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg><span className="text-4xl md:text-5xl font-bold">MasterBase</span></div>
         </h1>
         <p className="text-xl md:text-2xl font-light max-w-3xl mx-auto">
           Система управления для сервисных компаний, созданная предпринимателем для предпринимателей.
@@ -84,7 +84,7 @@ export default function WelcomePage() {
         </div>
 
         <div className="text-center text-gray-500 text-sm">
-          BluRICH Master © 2026 • Максимально просто, полезно, удобно, прозрачно и честно.
+          MasterBase © 2026 • Максимально просто, полезно, удобно, прозрачно и честно.
         </div>
       </div>
     </div>

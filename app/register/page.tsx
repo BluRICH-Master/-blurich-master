@@ -7,7 +7,7 @@ export default function RegisterPage() {
         {/* Заголовок */}
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">
-            BluRICH<span className="text-blue-600">-Master</span>
+            MasterBase<span className="text-blue-600">-Master</span>
           </h1>
           <p className="text-gray-500">Регистрация компании</p>
         </div>
@@ -83,7 +83,7 @@ export default function RegisterPage() {
 
         {/* Копирайт */}
         <div className="text-center mt-4 text-gray-400 text-sm">
-          BluRICH-Master © 2026
+          MasterBase © 2026
         </div>
       </div>
     </div>

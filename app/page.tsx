@@ -5,7 +5,7 @@ export default function Home() {
         {/* Заголовок */}
         <div className="text-center mb-10">
           <h1 className="text-5xl font-bold text-white mb-3">
-            BluRICH<span className="text-blue-200">-Master</span>
+            MasterBase<span className="text-blue-200">-Master</span>
           </h1>
           <p className="text-xl text-blue-100">
             Система для контроля и управления бизнесом в сфере услуг.<br />
@@ -110,7 +110,7 @@ export default function Home() {
 
         {/* Копирайт */}
         <div className="text-center text-blue-200 text-sm">
-          © 2026 BluRICH-Master. Все права защищены.
+          © 2026 MasterBase. Все права защищены.
         </div>
       </div>
     </div>

@@ -1,4 +1,4 @@
-﻿'use client'
+'use client'
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabaseClient'
@@ -53,7 +53,7 @@ export default function MasterPage() {
       }
 
       const fakeEmail = user.email || ''
-      const phoneFromEmail = fakeEmail.replace('master_', '').replace('@blurich.ru', '')
+      const phoneFromEmail = fakeEmail.replace('master_', '').replace('@MasterBase.ru', '')
       const formattedPhone = '+' + phoneFromEmail
 
       const { data: masterData } = await supabase
@@ -244,7 +244,7 @@ export default function MasterPage() {
     return (
       <div style={{ minHeight: '100vh', background: '#f9fafb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ textAlign: 'center' }}>
-          <div style={{ fontSize: '24px', fontWeight: 'bold', color: '#2563eb', marginBottom: '8px' }}>BluRICH-Master</div>
+          <div style={{ fontSize: '24px', fontWeight: 'bold', color: '#2563eb', marginBottom: '8px' }}>MasterBase</div>
           <div style={{ color: '#6b7280' }}>Загрузка...</div>
         </div>
       </div>

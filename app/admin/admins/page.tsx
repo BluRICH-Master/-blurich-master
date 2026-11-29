@@ -83,7 +83,7 @@ export default function AdminsPage() {
   }
 
   const handleDeleteAdmin = async (id: number, email: string) => {
-    if (email === 'blurich@bk.ru') {
+    if (email === 'MasterBase@bk.ru') {
       alert('Нельзя удалить владельца платформы!')
       return
     }

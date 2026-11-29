@@ -20,7 +20,7 @@ export default function InstructionsPage() {
   }
 
   const completeOnboarding = async () => {
-    localStorage.setItem('blurich_onboarding_completed', 'true')
+    localStorage.setItem('MasterBase_onboarding_completed', 'true')
     router.push('/admin')
   }
 

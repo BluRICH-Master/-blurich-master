@@ -1,7 +1,7 @@
 import './globals.css'
 
 export const metadata = {
-  title: 'BluRICH Master',
+  title: 'MasterBase',
   description: 'Система управления выездными мастерами',
 }
 

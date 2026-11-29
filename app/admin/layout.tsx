@@ -25,7 +25,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
-          <div className="text-2xl font-bold text-blue-600 mb-2">BluRICH-Master</div>
+          <div className="text-2xl font-bold text-blue-600 mb-2">MasterBase</div>
           <div className="text-gray-500">Проверка авторизации...</div>
         </div>
       </div>
