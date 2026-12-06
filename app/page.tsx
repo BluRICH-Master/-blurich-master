@@ -5,7 +5,7 @@ export default function Home() {
         {/* Заголовок */}
         <div className="text-center mb-10">
           <h1 className="text-5xl font-bold text-white mb-3">
-            MasterBase<span className="text-blue-200">-Master</span>
+            <div className="flex items-center justify-center gap-4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" className="w-16 h-16"><polygon points="70,15 117.6,42.5 117.6,97.5 70,125 22.4,97.5 22.4,42.5" fill="white"/><polygon points="70,15 117.6,42.5 117.6,97.5 70,125 22.4,97.5 22.4,42.5" fill="none" stroke="#F97316" stroke-width="12" stroke-linejoin="round"/><path d="M47 72 L64 89 L95 50" fill="none" stroke="#16A34A" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg><span>MasterBase</span></div>
           </h1>
           <p className="text-xl text-blue-100">
             Система для контроля и управления бизнесом в сфере услуг.<br />
