@@ -53,13 +53,13 @@ export default function MasterPage() {
       }
 
       const fakeEmail = user.email || ''
-      const phoneFromEmail = fakeEmail.replace('master_', '').replace('@MasterBase.ru', '')
+      const phoneFromEmail = fakeEmail.toLowerCase().replace('master_', '').replace('@masterbase.ru', '')
       const formattedPhone = '+' + phoneFromEmail
 
       const { data: masterData } = await supabase
         .from('masters')
         .select('*')
-        .eq('login_phone', formattedPhone)
+        .eq('phone', formattedPhone)
         .single()
 
       if (masterData) {

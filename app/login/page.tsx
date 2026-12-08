@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabaseClient'
@@ -34,8 +34,8 @@ export default function LoginPage() {
       if (isPhone) {
         const { data: masterData, error: masterError } = await supabase
           .from('masters')
-          .select('id, login_phone, must_change_password, company_id')
-          .eq('login_phone', login)
+          .select('id, phone, must_change_password, company_id')
+          .eq('phone', login)
           .single()
         
         if (masterError || !masterData) {
@@ -44,7 +44,7 @@ export default function LoginPage() {
           return
         }
         
-        const fakeEmail = `master_${login.replace(/\D/g, '')}@MasterBase.ru`
+        const fakeEmail = `master_${login.replace(/\D/g, '')}@masterbase.ru`
         
         const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
           email: fakeEmail,
