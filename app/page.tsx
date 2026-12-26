@@ -1,118 +1,265 @@
+'use client'
+
+import { useState } from 'react'
+
 export default function Home() {
+  const [openSticker, setOpenSticker] = useState<number | null>(null)
+
+  const openModal = (index: number) => {
+    setOpenSticker(index)
+  }
+
+  const closeModal = () => {
+    setOpenSticker(null)
+  }
+
+  const stickers = [
+    {
+      title: 'Склад',
+      name: 'Ольга',
+      role: 'Цех полуфабрикатов',
+      city: 'Елабуга',
+      image: '/avatars/olga.png',
+      text: 'Было: то муки нет, то упаковка залеживается. Закупала на глаз — деньги уходили в морозилку. Стало: добавила товары в МастерБазу. Система сама показывает, что кончается. Перестала замораживать деньги в лишних запасах.',
+      screenshot: '/screenshots/sklad.png'
+    },
+    {
+      title: 'Мастера',
+      name: 'Андрей',
+      role: 'Ремонт бытовой техники',
+      city: 'Астрахань',
+      image: '/avatars/andrey.png',
+      text: 'Было: платил оклад, не видно кто халтурит, а кто пашет. Выработка на глаз. Стало: завёл заявки в систему, вижу кто сколько закрыл за день. Перевел на сдельную — выработка мастера выросла в два раза.',
+      screenshot: '/screenshots/masters.png'
+    },
+    {
+      title: 'Прибыль',
+      name: 'Сергей',
+      role: 'Автосервис на 3 подъемника',
+      city: 'Краснодар',
+      image: '/avatars/sergey.png',
+      text: 'Было: заказов много, а в кассе ноль. Деньги уходили в воздух, не понятно куда. Стало: внес все расходы и списания в МастерБазу. Вылезло, что на одной услуге работали в минус. Убрали её — пошла прибыль.',
+      screenshot: '/screenshots/profit.png'
+    },
+    {
+      title: 'Клиенты',
+      name: 'Елена',
+      role: 'Студия ремонта одежды',
+      city: 'Тверь',
+      image: '/avatars/elena.png',
+      text: 'Было: не помню на каком этапе вещь, приходится бегать в цех. Клиенты звонят, спрашивают "готово?", я не знаю. Стало: завела статусы, вижу с телефона, что пальто на примерке. Нервы целы, клиенты довольны.',
+      screenshot: '/screenshots/clients.png'
+    }
+  ]
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-600 via-blue-700 to-purple-800 flex flex-col items-center py-12 px-8">
-      <div className="max-w-4xl w-full">
-        {/* Заголовок */}
-        <div className="text-center mb-10">
-          <h1 className="text-5xl font-bold text-white mb-3">
-            <div className="flex items-center justify-center gap-4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" className="w-16 h-16"><polygon points="70,15 117.6,42.5 117.6,97.5 70,125 22.4,97.5 22.4,42.5" fill="white"/><polygon points="70,15 117.6,42.5 117.6,97.5 70,125 22.4,97.5 22.4,42.5" fill="none" stroke="#F97316" stroke-width="12" stroke-linejoin="round"/><path d="M47 72 L64 89 L95 50" fill="none" stroke="#16A34A" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg><span>MasterBase</span></div>
-          </h1>
-          <p className="text-xl text-blue-100">
-            Система для контроля и управления бизнесом в сфере услуг.<br />
-            Создана предпринимателем для предпринимателей!
-          </p>
+    <div className="h-screen bg-gradient-to-br from-blue-600 via-blue-700 to-purple-800 p-6 flex flex-col overflow-hidden">
+      
+      {/* Логотип + Войти */}
+      <div className="flex items-center justify-between mb-6">
+        <div className="flex items-center gap-3">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" className="w-10 h-10">
+            <polygon points="70,15 117.6,42.5 117.6,97.5 70,125 22.4,97.5 22.4,42.5" fill="white"/>
+            <polygon points="70,15 117.6,42.5 117.6,97.5 70,125 22.4,97.5 22.4,42.5" fill="none" stroke="#F97316" strokeWidth="12" strokeLinejoin="round"/>
+            <path d="M47 72 L64 89 L95 50" fill="none" stroke="#16A34A" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+          <h1 className="text-3xl font-bold text-white">MasterBase</h1>
+        </div>
+        <a
+          href="/login"
+          className="px-5 py-2 border-2 border-blue-300 text-blue-100 rounded-lg hover:bg-blue-500/30 hover:border-white hover:text-white transition-all"
+        >
+          Войти
+        </a>
+      </div>
+
+      {/* Основной контент */}
+      <div className="flex-1 grid grid-cols-12 gap-6 items-center">
+        
+        {/* Левая колонка: стикеры 1-2 */}
+        <div className="col-span-3 space-y-4">
+          {stickers.slice(0, 2).map((sticker, index) => (
+            <div
+              key={index}
+              className="bg-yellow-50 rounded-lg p-4 shadow-lg cursor-pointer hover:shadow-xl transition-all w-48 flex flex-col items-center"
+              onClick={() => openModal(index)}
+            >
+              <img 
+                src={sticker.image} 
+                alt={sticker.name}
+                className="w-16 h-16 rounded-full object-cover mb-2"
+              />
+              <div className="text-center mb-2">
+                <h3 className="font-bold text-gray-800 text-sm">{sticker.name}</h3>
+                <p className="text-xs text-gray-600">{sticker.role}</p>
+                <p className="text-xs text-gray-500">{sticker.city}</p>
+              </div>
+              <div className="text-xl text-gray-500 font-light">›</div>
+            </div>
+          ))}
         </div>
 
-        {/* Блоки с иконками */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-          {/* Блок 1 */}
-          <div className="flex items-start gap-4 bg-white/10 backdrop-blur-sm rounded-xl p-5">
-            <div className="w-14 h-14 bg-green-500 rounded-lg flex items-center justify-center flex-shrink-0">
-              <svg className="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-            </div>
-            <p className="text-blue-100 text-base">Автоматическое распределение и контроль выполнения работ</p>
+        {/* Центральная колонка: основной текст */}
+        <div className="col-span-6 text-center space-y-5">
+          
+          <div>
+            <h2 className="text-3xl font-bold text-white mb-2">
+              Заказов больше — контроля меньше?
+            </h2>
+            <h2 className="text-3xl font-bold text-white mb-2">
+              На складе хаос и неразбериха?
+            </h2>
+            <h2 className="text-3xl font-bold text-white mb-3">
+              Месяц отработал — денег не увидел?
+            </h2>
+            <p className="text-xl text-blue-100 italic">Знакомо?</p>
           </div>
 
-          {/* Блок 2 */}
-          <div className="flex items-start gap-4 bg-white/10 backdrop-blur-sm rounded-xl p-5">
-            <div className="w-14 h-14 bg-blue-500 rounded-lg flex items-center justify-center flex-shrink-0">
-              <svg className="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-              </svg>
-            </div>
-            <p className="text-blue-100 text-base">Учет квалификации, загрузки и эффективности специалистов</p>
+          <div>
+            <p className="text-2xl font-bold text-white mb-2">
+              Процесс — Ресурсы — Результат
+            </p>
+            <p className="text-lg text-blue-100">
+              С МастерБазой всё под твоим контролем!
+            </p>
           </div>
 
-          {/* Блок 3 */}
-          <div className="flex items-start gap-4 bg-white/10 backdrop-blur-sm rounded-xl p-5">
-            <div className="w-14 h-14 bg-purple-500 rounded-lg flex items-center justify-center flex-shrink-0">
-              <svg className="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="m2 16 6 6" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 4a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
-              </svg>
-            </div>
-            <p className="text-blue-100 text-base">Детальная статистика покажет где вы теряете деньги</p>
+          <div>
+            <p className="text-base text-blue-100 mb-2">
+              2000 мастеров уже ведут бизнес в системе.
+            </p>
+            <p className="text-xl font-bold text-white">
+              Управляй — Контролируй — Зарабатывай.
+            </p>
           </div>
 
-          {/* Блок 4 */}
-          <div className="flex items-start gap-4 bg-white/10 backdrop-blur-sm rounded-xl p-5">
-            <div className="w-14 h-14 bg-orange-500 rounded-lg flex items-center justify-center flex-shrink-0">
-              <svg className="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="m11 17 2 2a1 1 0 1 0 3-3" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="m21 3 1 11h-2" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" />
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4h8" />
-              </svg>
-            </div>
-            <div className="text-blue-100 text-base">
-              <div>Подойдёт</div>
-              <div>Мастерам-одиночкам</div>
-              <div>и Компаниям со штатом 20+</div>
-            </div>
+          <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4">
+            <p className="text-base text-blue-100 mb-1">
+              0 рублей — пока тестируешь.
+            </p>
+            <p className="text-base text-blue-100">
+              60 рублей в день — когда дело пойдёт стабильно.
+            </p>
           </div>
 
-          {/* Блок 5 */}
-          <div className="flex items-start gap-4 bg-white/10 backdrop-blur-sm rounded-xl p-5">
-            <div className="w-14 h-14 bg-green-500 rounded-lg flex items-center justify-center flex-shrink-0">
-              <svg className="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-              </svg>
-            </div>
-            <p className="text-blue-100 text-base">Работает стабильно и без сбоев каждый день</p>
+          <div>
+            <p className="text-base text-white mb-1">
+              МастерБаза простая как три копейки.
+            </p>
+            <p className="text-base text-white mb-1">
+              Добавь товар — услугу — заказчика.
+            </p>
+            <p className="text-lg font-bold text-white">
+              Работай. Получай прибыль.
+            </p>
           </div>
 
-          {/* Блок 6 */}
-          <div className="flex items-start gap-4 bg-white/10 backdrop-blur-sm rounded-xl p-5">
-            <div className="w-14 h-14 bg-yellow-500 rounded-lg flex items-center justify-center flex-shrink-0">
-              <svg className="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-              </svg>
-            </div>
-            <div className="text-blue-100 text-base">
-              <div>Регистрируйся!</div>
-              <div>Тестируй!</div>
-              <div>Применяй!</div>
-            </div>
-          </div>
-        </div>
-
-        {/* Кнопки */}
-        <div className="flex gap-6 justify-center mb-10">
           <a
             href="/register"
-            className="bg-green-600 text-white px-10 py-3 rounded-lg text-lg font-semibold hover:bg-green-700 transition-colors"
+            className="inline-block bg-green-600 text-white px-10 py-3 rounded-lg text-lg font-bold hover:bg-green-700 transition-colors"
           >
-            Зарегистрироваться
+            Взять под контроль
           </a>
-          <a
-            href="/login"
-            className="bg-blue-600 text-white px-10 py-3 rounded-lg text-lg font-semibold hover:bg-blue-700 transition-colors"
-          >
-            Войти
-          </a>
+
         </div>
 
-        {/* Копирайт */}
-        <div className="text-center text-blue-200 text-sm">
-          © 2026 MasterBase. Все права защищены.
+        {/* Правая колонка: стикеры 3-4 */}
+        <div className="col-span-3 space-y-4">
+          {stickers.slice(2, 4).map((sticker, index) => (
+            <div
+              key={index + 2}
+              className="bg-yellow-50 rounded-lg p-4 shadow-lg cursor-pointer hover:shadow-xl transition-all w-48 flex flex-col items-center"
+              onClick={() => openModal(index + 2)}
+            >
+              <img 
+                src={sticker.image} 
+                alt={sticker.name}
+                className="w-16 h-16 rounded-full object-cover mb-2"
+              />
+              <div className="text-center mb-2">
+                <h3 className="font-bold text-gray-800 text-sm">{sticker.name}</h3>
+                <p className="text-xs text-gray-600">{sticker.role}</p>
+                <p className="text-xs text-gray-500">{sticker.city}</p>
+              </div>
+              <div className="text-xl text-gray-500 font-light">›</div>
+            </div>
+          ))}
         </div>
+
       </div>
+
+      {/* Футер */}
+      <footer className="text-center text-blue-200 text-xs mt-4">
+        © 2026 MasterBase. Все права защищены.
+      </footer>
+
+      {/* МОДАЛЬНОЕ ОКНО */}
+      {openSticker !== null && (
+        <div 
+          className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-8"
+          onClick={closeModal}
+        >
+          <div 
+            className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Кнопка закрытия */}
+            <div className="flex justify-end p-4">
+              <button
+                onClick={closeModal}
+                className="text-gray-500 hover:text-gray-800 text-3xl font-light leading-none"
+              >
+                ×
+              </button>
+            </div>
+
+            {/* Содержимое модального окна */}
+            <div className="px-8 pb-8">
+              
+              {/* Фото мастера + имя */}
+              <div className="flex items-center gap-6 mb-6">
+                <img 
+                  src={stickers[openSticker].image} 
+                  alt={stickers[openSticker].name}
+                  className="w-32 h-32 rounded-full object-cover shadow-lg"
+                />
+                <div>
+                  <h2 className="text-3xl font-bold text-gray-800">
+                    {stickers[openSticker].name}
+                  </h2>
+                  <p className="text-lg text-gray-600">
+                    {stickers[openSticker].role}
+                  </p>
+                  <p className="text-base text-gray-500">
+                    {stickers[openSticker].city}
+                  </p>
+                </div>
+              </div>
+
+              {/* Текст отзыва */}
+              <div className="mb-8">
+                <p className="text-xl text-gray-700 leading-relaxed">
+                  {stickers[openSticker].text}
+                </p>
+              </div>
+
+              {/* Скриншот системы */}
+              <div>
+                <p className="text-sm text-gray-500 mb-3 uppercase tracking-wide">
+                  Так это выглядит в системе:
+                </p>
+                <img 
+                  src={stickers[openSticker].screenshot} 
+                  alt="Скриншот системы"
+                  className="w-full rounded-lg border-2 border-gray-200 shadow-md"
+                />
+              </div>
+
+            </div>
+          </div>
+        </div>
+      )}
+
     </div>
   )
 }

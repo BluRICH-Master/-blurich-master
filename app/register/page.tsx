@@ -109,7 +109,14 @@ export default function RegisterPage() {
     <div className="min-h-screen bg-gradient-to-br from-blue-600 via-blue-700 to-purple-800 flex items-center justify-center p-8">
       <div className="bg-white rounded-2xl shadow-2xl p-10 w-full max-w-md">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">MasterBase</h1>
+          <div className="flex items-center justify-center gap-3 mb-2">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" className="w-12 h-12">
+              <polygon points="70,15 117.6,42.5 117.6,97.5 70,125 22.4,97.5 22.4,42.5" fill="white"/>
+              <polygon points="70,15 117.6,42.5 117.6,97.5 70,125 22.4,97.5 22.4,42.5" fill="none" stroke="#F97316" strokeWidth="12" strokeLinejoin="round"/>
+              <path d="M47 72 L64 89 L95 50" fill="none" stroke="#16A34A" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+            <h1 className="text-3xl font-bold text-gray-900">MasterBase</h1>
+          </div>
           <p className="text-gray-500">Регистрация компании</p>
         </div>
 

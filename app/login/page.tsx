@@ -3,24 +3,38 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabaseClient'
 
+function LogoHeader({ subtitle }: { subtitle: string }) {
+  return (
+    <div className="text-center mb-8">
+      <div className="flex items-center justify-center gap-3 mb-3">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" className="w-12 h-12">
+          <polygon points="70,15 117.6,42.5 117.6,97.5 70,125 22.4,97.5 22.4,42.5" fill="white"/>
+          <polygon points="70,15 117.6,42.5 117.6,97.5 70,125 22.4,97.5 22.4,42.5" fill="none" stroke="#F97316" strokeWidth="12" strokeLinejoin="round"/>
+          <path d="M47 72 L64 89 L95 50" fill="none" stroke="#16A34A" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+        <h1 className="text-3xl font-bold text-gray-800">MasterBase</h1>
+      </div>
+      <p className="text-gray-500">{subtitle}</p>
+    </div>
+  )
+}
+
 export default function LoginPage() {
   const [login, setLogin] = useState('')
   const [password, setPassword] = useState('')
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-  
-  // Состояния для смены пароля (при первом входе мастера)
+
   const [mustChangePassword, setMustChangePassword] = useState(false)
   const [newPassword, setNewPassword] = useState('')
   const [masterId, setMasterId] = useState<number | null>(null)
-  
-  // Состояния для восстановления пароля
+
   const [forgotPasswordMode, setForgotPasswordMode] = useState(false)
   const [resetEmail, setResetEmail] = useState('')
   const [resetLoading, setResetLoading] = useState(false)
   const [resetMessage, setResetMessage] = useState('')
-  
+
   const router = useRouter()
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -30,64 +44,73 @@ export default function LoginPage() {
 
     try {
       const isPhone = login.includes('+') || /^\d+$/.test(login.replace(/\D/g, ''))
-      
+
       if (isPhone) {
         const { data: masterData, error: masterError } = await supabase
           .from('masters')
           .select('id, phone, must_change_password, company_id')
           .eq('phone', login)
           .single()
-        
+
         if (masterError || !masterData) {
           setError('Мастер с таким телефоном не найден')
           setLoading(false)
           return
         }
-        
+
         const fakeEmail = `master_${login.replace(/\D/g, '')}@masterbase.ru`
-        
+
         const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
           email: fakeEmail,
           password,
         })
-        
+
         if (authError) {
           setError('Неверный пароль')
           setLoading(false)
           return
         }
-        
+
+        // === МОСТ: привязываем masters.id к auth.users.id ===
+        if (authData?.user) {
+          await supabase
+            .from('masters')
+            .update({ auth_user_id: authData.user.id })
+            .eq('id', masterData.id)
+        }
+        // ===================================================
+
         if (masterData.company_id) {
           localStorage.setItem('company_id', String(masterData.company_id))
         }
-        
+
         if (masterData.must_change_password) {
           setMustChangePassword(true)
           setMasterId(masterData.id)
           setLoading(false)
           return
         }
-        
+
         router.push('/master')
-        
+
       } else {
         const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
           email: login,
           password,
         })
-        
+
         if (authError) {
           setError('Неверный email или пароль')
           setLoading(false)
           return
         }
-        
+
         const { data: adminData } = await supabase
           .from('admins')
           .select('company_id')
           .ilike('email', login)
           .single()
-        
+
         if (adminData) {
           localStorage.setItem('company_id', String(adminData.company_id))
           router.push('/admin')
@@ -107,13 +130,13 @@ export default function LoginPage() {
     e.preventDefault()
     setLoading(true)
     setError('')
-    
+
     if (newPassword.length < 6) {
       setError('Пароль должен содержать минимум 6 символов')
       setLoading(false)
       return
     }
-    
+
     try {
       const { error: authError } = await supabase.auth.updateUser({ password: newPassword })
       if (authError) {
@@ -121,18 +144,18 @@ export default function LoginPage() {
         setLoading(false)
         return
       }
-      
+
       const { error: dbError } = await supabase
         .from('masters')
         .update({ must_change_password: false })
         .eq('id', masterId)
-      
+
       if (dbError) {
         setError('Ошибка обновления: ' + dbError.message)
         setLoading(false)
         return
       }
-      
+
       alert('Пароль успешно изменён!')
       router.push('/master')
     } catch (err) {
@@ -146,12 +169,12 @@ export default function LoginPage() {
     e.preventDefault()
     setResetLoading(true)
     setResetMessage('')
-    
+
     try {
       const { error } = await supabase.auth.resetPasswordForEmail(resetEmail, {
         redirectTo: window.location.origin + '/login',
       })
-      
+
       if (error) {
         setResetMessage('Ошибка: ' + error.message)
       } else {
@@ -163,18 +186,11 @@ export default function LoginPage() {
     setResetLoading(false)
   }
 
-  // --- ЭКРАН ВОССТАНОВЛЕНИЯ ПАРОЛЯ ---
   if (forgotPasswordMode) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-blue-600 to-purple-700 flex items-center justify-center p-4">
         <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8">
-          <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold text-gray-800">
-              MasterBase<span className="text-blue-600">-Master</span>
-            </h1>
-            <p className="text-gray-500 mt-2">Восстановление пароля</p>
-          </div>
-
+          <LogoHeader subtitle="Восстановление пароля" />
           <form onSubmit={handleResetPassword} className="space-y-6">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">Ваш Email</label>
@@ -187,13 +203,11 @@ export default function LoginPage() {
                 placeholder="email@company.ru"
               />
             </div>
-
             {resetMessage && (
               <div className={`px-4 py-3 rounded-lg text-sm ${resetMessage.includes('Ошибка') ? 'bg-red-50 text-red-600' : 'bg-green-50 text-green-600'}`}>
                 {resetMessage}
               </div>
             )}
-
             <button
               type="submit"
               disabled={resetLoading}
@@ -201,7 +215,6 @@ export default function LoginPage() {
             >
               {resetLoading ? 'Отправка...' : 'Отправить ссылку для сброса'}
             </button>
-
             <button
               type="button"
               onClick={() => {
@@ -219,18 +232,11 @@ export default function LoginPage() {
     )
   }
 
-  // --- ЭКРАН СМЕНЫ ПАРОЛЯ (ПЕРВЫЙ ВХОД МАСТЕРА) ---
   if (mustChangePassword) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-blue-600 to-purple-700 flex items-center justify-center p-4">
         <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8">
-          <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold text-gray-800">
-              MasterBase<span className="text-blue-600">-Master</span>
-            </h1>
-            <p className="text-gray-500 mt-2">Придумайте новый пароль</p>
-          </div>
-
+          <LogoHeader subtitle="Придумайте новый пароль" />
           <form onSubmit={handleChangePassword} className="space-y-6">
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-2">Новый пароль</label>
@@ -244,11 +250,9 @@ export default function LoginPage() {
                 placeholder="Минимум 6 символов"
               />
             </div>
-
             {error && (
               <div className="bg-red-50 text-red-600 px-4 py-3 rounded-lg text-sm">{error}</div>
             )}
-
             <button
               type="submit"
               disabled={loading}
@@ -262,17 +266,10 @@ export default function LoginPage() {
     )
   }
 
-  // --- ОСНОВНОЙ ЭКРАН ВХОДА ---
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-600 to-purple-700 flex items-center justify-center p-4">
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8">
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-800">
-            MasterBase<span className="text-blue-600">-Master</span>
-          </h1>
-          <p className="text-gray-500 mt-2">Вход в систему</p>
-        </div>
-
+        <LogoHeader subtitle="Вход в систему" />
         <form onSubmit={handleLogin} className="space-y-6">
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Телефон или Email</label>
@@ -285,7 +282,6 @@ export default function LoginPage() {
               placeholder="+79001234567 или email@company.ru"
             />
           </div>
-
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-2">Пароль</label>
             <div className="relative">
@@ -317,7 +313,6 @@ export default function LoginPage() {
               </button>
             </div>
           </div>
-
           <div className="flex justify-end">
             <button
               type="button"
@@ -327,11 +322,9 @@ export default function LoginPage() {
               Забыли пароль?
             </button>
           </div>
-
           {error && (
             <div className="bg-red-50 text-red-600 px-4 py-3 rounded-lg text-sm">{error}</div>
           )}
-
           <button
             type="submit"
             disabled={loading}
@@ -340,7 +333,6 @@ export default function LoginPage() {
             {loading ? 'Вход...' : 'Войти'}
           </button>
         </form>
-
         <div className="mt-6 text-center text-sm text-gray-500 space-y-2">
           <div>
             Нет аккаунта?{' '}

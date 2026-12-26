@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabaseClient'
+import { subscribeToPush, requestNotificationPermission } from '@/lib/pushClient'
 
 export default function MasterLayout({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true)
@@ -10,14 +11,23 @@ export default function MasterLayout({ children }: { children: React.ReactNode }
   useEffect(() => {
     const checkAuth = async () => {
       const { data: { session } } = await supabase.auth.getSession()
-      
+
       if (!session) {
         router.push('/login')
       } else {
         setLoading(false)
+        // Подписка на пуши (один раз)
+        const pushSubscribed = localStorage.getItem('push_subscribed')
+        if (!pushSubscribed) {
+          const permission = await requestNotificationPermission()
+          if (permission === 'granted') {
+            await subscribeToPush()
+            localStorage.setItem('push_subscribed', 'true')
+          }
+        }
       }
     }
-    
+
     checkAuth()
   }, [router])
 
