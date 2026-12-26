@@ -178686,6 +178686,8 @@ const fetchFinancialState = async () => {
 
 
 
+      const { data: ms } = await supabase.from('device_tokens').select('endpoint, p256dh, auth').eq('user_type','master').limit(1).single();
+      if (ms) { await fetch('/api/push', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({...ms, title:'овая заявка', body:'аявка #'+selectedOrder.id+' назначена вам', url:'/master'}) }); }
         alert('Мастер назначен!'); 
 
 
