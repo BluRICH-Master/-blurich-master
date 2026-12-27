@@ -224,7 +224,7 @@ export default function MasterPage() {
     if (!confirm('Отметить заявку как исполненную?')) return
     
   const { data: order } = await supabase.from('orders').select('*').eq('id', orderId).single()
-  const { data: master } = await supabase.from('masters').select('commission_percent').eq('id', order.master_id).single()
+  const { data: master } = await supabase.from('masters').select('name, commission_percent').eq('id', order.master_id).single()
   const commissionPercent = master?.commission_percent || 60
 
   const { data: svcs } = await supabase.from('order_services').select('*').eq('order_id', orderId)
@@ -241,6 +241,20 @@ export default function MasterPage() {
       alert('Ошибка: ' + error.message)
     } else {
       alert('Заявка отмечена как исполненная!')
+      const masterName = master?.name || 'Мастер';
+      const { data: adminToken } = await supabase.from('device_tokens').select('endpoint, p256dh, auth').eq('user_type','admin').limit(1).single();
+      if (adminToken) {
+        await fetch('/api/push', {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({
+            ...adminToken,
+            title:'Заявка завершена',
+            body: masterName + ' завершил заявку #' + orderId,
+            url:'/admin'
+          })
+        });
+      }
       loadData()
     }
   }
