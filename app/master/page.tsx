@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabaseClient'
+import { subscribeToPush, requestNotificationPermission } from '@/lib/pushClient'
 
 const Icon = ({ name, className }: { name: string; className?: string }) => {
   const icons: Record<string, JSX.Element> = {
@@ -20,6 +21,10 @@ const Icon = ({ name, className }: { name: string; className?: string }) => {
 }
 
 export default function MasterPage() {
+  useEffect(() => {
+    requestNotificationPermission().then(() => subscribeToPush())
+  }, [])
+
   const router = useRouter()
   const [mounted, setMounted] = useState(false)
   const [master, setMaster] = useState<any>(null)
