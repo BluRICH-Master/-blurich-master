@@ -1,4 +1,5 @@
 "use client";
+import { notifyOrderComplete } from '@/lib/orderPush';
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
@@ -64,13 +65,33 @@ export default function MasterOrderPage() {
     loadData();
   };
 
+
+  const checkInventoryAndNotify = async (invId: number, newQty: number, name: string) => {
+    const { data: inv } = await supabase.from('inventory').select('min_quantity').eq('id', invId).single();
+    if (!inv) return;
+    const minQ = inv.min_quantity || 0;
+    let title = '', body = '';
+    if (newQty < minQ) {
+      title = 'ритический остаток';
+      body = name + ': осталось ' + newQty + ' шт. (мин. ' + minQ + ')';
+    } else if (newQty <= minQ + 2) {
+      title = 'аканчивается';
+      body = name + ': осталось ' + newQty + ' шт. (мин. ' + minQ + ')';
+    } else return;
+    const { data: adminToken } = await supabase.from('device_tokens').select('endpoint, p256dh, auth').eq('user_type', 'admin').order('created_at', { ascending: false }).limit(1).single();
+    if (adminToken) {
+      await fetch('/api/push', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...adminToken, title, body, url: '/admin' }) });
+    }
+  };
+
   const addInv = async () => {
     if (!selInvId || !order) return;
     const i = allInventory.find(x => x.id === Number(selInvId));
     if (!i) return;
     const { error } = await supabase.from("order_inventory").insert({ order_id: orderId, inventory_id: Number(selInvId), quantity: selInvQty, price: i.sale_price || 0, company_id: order.company_id });
     if (error) { alert("Error: " + error.message); return; }
-  await supabase.from("inventory").update({ quantity: i.quantity - selInvQty }).eq("id", Number(selInvId));
+  const newQty = i.quantity - selInvQty;
+    await supabase.from("inventory").update({ quantity: newQty }).eq("id", Number(selInvId));
     const invTotal = (i.sale_price || 0) * selInvQty;
     const newTotal = (order.total_amount || 0) + invTotal;
     await supabase.from("orders").update({ total_amount: newTotal }).eq("id", orderId);
@@ -84,7 +105,8 @@ export default function MasterOrderPage() {
     if (!c) return;
     const { error } = await supabase.from("order_inventory").insert({ order_id: orderId, inventory_id: Number(selConsId), quantity: selConsQty, price: 0, company_id: order.company_id });
     if (error) { alert("Error: " + error.message); return; }
-  await supabase.from("inventory").update({ quantity: c.quantity - selConsQty }).eq("id", Number(selConsId));
+  const newQty = c.quantity - selConsQty;
+    await supabase.from("inventory").update({ quantity: newQty }).eq("id", Number(selConsId));
     setShowConsModal(false); setSelConsId(""); setSelConsQty(1); setConsSearch("");
     loadData();
   };
@@ -141,7 +163,7 @@ const reportBreakdown = async () => {
   };
 
   const completeOrder = async () => {
-    const { data: master } = await supabase.from('masters').select('commission_percent').eq('id', order.master_id).single();
+    const { data: master } = await supabase.from('masters').select('commission_percent, name').eq('id', order.master_id).single();
     const commissionPercent = master?.commission_percent || 60;
     const { data: svcs } = await supabase.from('order_services').select('*').eq('order_id', orderId);
     const servicesTotal = (svcs || []).reduce((sum, s) => sum + ((s.price || 0) * (s.quantity || 1)), 0);
@@ -151,6 +173,9 @@ const reportBreakdown = async () => {
       completed_at: new Date().toISOString(),
       master_earnings: earnings
     }).eq('id', orderId);
+
+    const masterName = master?.name || 'астер';
+    await notifyOrderComplete(orderId, masterName);
     loadData();
   };
 

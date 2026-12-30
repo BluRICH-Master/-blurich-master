@@ -241,21 +241,9 @@ export default function MasterPage() {
       alert('Ошибка: ' + error.message)
     } else {
       alert('Заявка отмечена как исполненная!')
-      const masterName = master?.name || 'Мастер';
-      const { data: adminToken } = await supabase.from('device_tokens').select('endpoint, p256dh, auth').eq('user_type','admin').limit(1).single();
-      if (adminToken) {
-        await fetch('/api/push', {
-          method:'POST',
-          headers:{'Content-Type':'application/json'},
-          body: JSON.stringify({
-            ...adminToken,
-            title:'Заявка завершена',
-            body: masterName + ' завершил заявку #' + orderId,
-            url:'/admin'
-          })
-        });
-      }
-      loadData()
+      const masterName = master?.name || 'астер';
+    await notifyOrderComplete(orderId, masterName);
+    loadData()
     }
   }
 
